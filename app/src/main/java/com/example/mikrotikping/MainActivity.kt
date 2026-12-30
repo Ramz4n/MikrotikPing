@@ -5,7 +5,7 @@ import android.app.AlertDialog
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.text.method.DigitsKeyListener
+import android.text.InputType
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
@@ -188,9 +188,12 @@ class MainActivity : Activity() {
         }
         val ipInput = EditText(this).apply {
             hint = "Публичный IPv4-адрес"
-            // Allow digits and any number of dots (IPv4 needs exactly three).
-            // TYPE_NUMBER_FLAG_DECIMAL can restrict input to a single decimal separator.
-            keyListener = DigitsKeyListener.getInstance("0123456789.")
+            // Use a text input method: numeric/decimal keyboards may allow only
+            // one decimal separator, but IPv4 addresses require three dots.
+            // Validate the complete value when the user taps Save.
+            inputType = InputType.TYPE_CLASS_TEXT or
+                InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or
+                InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
             setSingleLine(true)
             setText(existing?.ip ?: "")
         }
